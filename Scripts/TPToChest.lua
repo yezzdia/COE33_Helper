@@ -83,6 +83,16 @@ RegisterHook("/Game/jRPGTemplate/Blueprints/Basics/FL_jRPG_CustomFunctionLibrary
     end
 end)
 
+RegisterHook("/Game/Gameplay/GPE/Chests/BP_Chest_Regular.BP_Chest_Regular_C:AddItemsFromChestToInventory", function (Context)
+   
+   local chest_regular = Context:get() ---@type ABP_Chest_Regular_C
+   local fname = chest_regular.ChestSetupHandle["RowName"] ---@type FName
+   local name_of_chest = fname:ToString()
+
+   print("Chest:")
+   print(name_of_chest)
+end)
+
 if file ~= nil then
     data = file
 else
